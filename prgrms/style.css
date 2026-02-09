@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden; 
+    position: relative;
+}
+
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#envelope {
+    width: 200px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#letter-container {
+    display: none; 
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.letter-window {
+    width: 90vw;
+    max-width: 600px;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.cat {
+    width: 180px;
+    margin: 10px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+    position: relative;
+}
+
+.btn {
+    width: 100px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn {
+    z-index: 5;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center center; /* Critical for even growth */
+}
+
+.no-btn {
+    z-index: 1000;
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+}
+
+.final-text {
+    font-size: 20px;
+    line-height: 1.6; /* Adds space between the two lines */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border: 2px solid #ffb6c1;
+    border-radius: 12px;
+    z-index: 10001; 
+    position: relative;
+}
+
+.activities {
+    display: block; /* Ensures it stays on its own line */
+    font-size: 18px;
+    margin-top: 10px;
+    color: #ff4d6d; /* Optional: gives the activities a nice Valentine pink color */
+}
